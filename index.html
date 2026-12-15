@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromesthesia</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Henny+Penny&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,100..900&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            margin: 0;
+            min-height: 100vh;
+            color: white;
+            transition: background-color 3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 25px 6%;
+        }
+
+        h2 {
+            font-family: "Henny Penny", system-ui;
+            font-weight: 400;
+            font-size: clamp(30px, 3vw, 48px);
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            font-family: "Imbue", system-ui;
+            font-weight: 300;
+            font-size: clamp(18px, 1.6vw, 25px);
+            color: white;
+            text-align: center;
+            max-width: 1000px;
+            line-height: 1.4;
+            margin-top: 0;
+        }
+
+        #box {
+            flex: 1;
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        #orb {
+            width: clamp(130px, 20vw, 240px);
+            height: clamp(130px, 20vw, 240px);
+            border-radius: 50%;
+            background-color: transparent;
+            box-shadow: 0 0 0 transparent;
+            transition: background-color 2.5s ease,
+                        box-shadow 2.5s ease,
+                        transform 1s ease;
+        }
+
+        #letter {
+            font-family: "Henny Penny", system-ui;
+            font-weight: 400;
+            font-size: clamp(25px, 4vw, 55px);
+            color: white;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>Chromesthesia</h2>
+
+    <h4>
+        Chromesthesia (also called sound-to-color synesthesia) is a type of synesthesia where hearing sounds involuntarily triggers experiences of color, and sometimes shapes, movement, or textures. It happens automatically alongside normal hearing. Through my instrument, you can experience the colours I associate with each key. I have utilised the seven main musical notes: C, D, E, F, G, A, and B.
+    </h4>
+
+    <div id="box">
+
+        <div id="orb"></div>
+
+        <div id="letter">
+            PRESS KEYS TO BEGIN
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const letter = document.getElementById("letter");
+        const orb = document.getElementById("orb");
+
+        const soundA = new Audio("sounds/a.wav");
+        const soundB = new Audio("sounds/b.wav");
+        const soundC = new Audio("sounds/c.wav");
+        const soundD = new Audio("sounds/d.wav");
+        const soundE = new Audio("sounds/e.wav");
+        const soundF = new Audio("sounds/f.wav");
+        const soundG = new Audio("sounds/g.wav");
+
+
+        const notes = {
+
+            a: {
+                sound: soundA,
+                color: "#D000FF"
+            },
+
+            b: {
+                sound: soundB,
+                color: "#FFFF00"
+            },
+
+            c: {
+                sound: soundC,
+                color: "#00FFFF"
+            },
+
+            d: {
+                sound: soundD,
+                color: "#B6FF00"
+            },
+
+            e: {
+                sound: soundE,
+                color: "#174BFF"
+            },
+
+            f: {
+                sound: soundF,
+                color: "#FF1493"
+            },
+
+            g: {
+                sound: soundG,
+                color: "#FFF3A0"
+            }
+
+        };
+
+
+        let fadeTimer;
+
+
+        document.addEventListener("keydown", function(event) {
+
+            const key = event.key.toLowerCase();
+            const note = notes[key];
+
+            if (!note || event.repeat) return;
+
+            letter.textContent = key.toUpperCase();
+
+            note.sound.currentTime = 0;
+            note.sound.play();
+
+            document.body.style.backgroundColor = note.color;
+
+            orb.style.backgroundColor = note.color;
+
+            orb.style.boxShadow = `
+                0 0 30px 15px ${note.color},
+                0 0 80px 40px ${note.color},
+                0 0 150px 70px ${note.color}
+            `;
+
+            orb.style.transform = "scale(1.2)";
+
+            clearTimeout(fadeTimer);
+
+            fadeTimer = setTimeout(function() {
+
+                document.body.style.backgroundColor = "black";
+
+                orb.style.backgroundColor = "transparent";
+
+                orb.style.boxShadow = "0 0 0 transparent";
+
+                orb.style.transform = "scale(1)";
+
+                letter.textContent = "PRESS KEYS TO BEGIN";
+
+            }, 1200);
+
+        });
+
+
+        document.addEventListener("keyup", function() {
+        });
+
+
+    </script>
+
+</body>
+</html>
+
